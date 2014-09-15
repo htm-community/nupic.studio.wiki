@@ -2,12 +2,12 @@ This chapter aims help you with build and installation issues.
 
 ## Installation
 
-Currently supported platforms:
+NuStudio is currently supported for the following platforms:
 
  * Linux (32/64bit)
  * Mac OSX
 
-Dependencies:
+Its dependencies include:
 
  * Python (2.7 or later) (with development headers)
  * PIP
