@@ -14,7 +14,7 @@ This tool is certainly the essential tool of NuStudio. Through it you will be ab
 
 ## Tool Bar
 (screenshot)
-The essence of the tool bar is provide commands for you initialize the simulation of a neural network and follow its changes along the time. It also provides a slider bar which allows you see its previous state in a time T, T-1, etc. This way you can check if the columns that were predicted are active currently indeed, what synapses were created or removed since the last iterations, etc.
+The essence of the tool bar is provide commands for you initialize the simulation of a neural network and follow its changes along the time. It also provides a slider bar which allows you see its previous state in a time _T_, _T-1_, etc. This way you can check if the columns that were predicted are active currently indeed, what synapses were created or removed since the last iterations, etc.
 
 ## Simulator
 (screenshot)
