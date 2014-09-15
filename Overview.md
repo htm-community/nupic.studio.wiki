@@ -17,7 +17,7 @@ Let’s introduce some tools…
 This tool is certainly the essence of NuStudio. Through it you will be able to model a hierarchy of regions as proposed by the HTM theory or simply select a node to see its details. A hierarchy is composed of regions and sensors: 
 
 * _Region_: it is represented by a trapezium and the same must have at least one lower region or sensor to feed it
-* _Sensor_: it is represented by a rectangle and its only role is feeding a region with inputs that are accepted by this, i.e. an fixed array composed by 0’s and 1’s. For this, it will collect input data from a file or a database. These data may be converted values (i.e. the array of 0’s and 1’s ready to be fed) or raw values (i.e. natural values as numbers, string, etc, which must be converted to array using a encoder).
+* _Sensor_: it is represented by a rectangle and its only role is feeding a region with inputs that are accepted by this, i.e. an fixed array composed by 0’s and 1’s. For this, it will collect input data from a file or a database. These data may be converted values (i.e. the array of 0’s and 1’s ready to be fed) or raw values (i.e. natural values like numbers, string, etc, which must be converted to array using a encoder).
 
 ## Tool Bar
 
