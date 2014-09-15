@@ -6,7 +6,7 @@ In the last chapter, you had an overview of the main features of NuPIC. However,
 
 Before this, you should first run NuStudio by type this in your shell:
 
-`nustudio`
+    nustudio
 
 You will see a splash screen introducing NuStudio and then a small window with 3 options: 
 
