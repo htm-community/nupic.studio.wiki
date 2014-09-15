@@ -49,7 +49,7 @@ So if you want know if an element that is currently active was predicted indeed,
 
 For change the camera position, use these commands:
 
-* _Left Mouse-Button_: when you press this button you is able to rotate the camera to any angle that you want.
+* _Left Mouse-Button_: when you press this button you are able to rotate the camera to any angle that you want.
 * Mouse-Wheel: roll this button for zoom in or zoom out.
 * _Control Key + Left Mouse-Button_: use this for pan the scene.
 * _Right Mouse-Button_: this will open a context menu with very useful options.
