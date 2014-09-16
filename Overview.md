@@ -31,7 +31,7 @@ The essence of the tool bar is to provide commands to initialize the simulation 
 
 ![Simulator](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/simulator_tool.png)
 
-When you initialize the simulation, this tool shows a 3D representation of the neural network. Using the mouse or keyboard youâ€˜ll be able to change camera position, hide or show a given elements (cells, synapses, etc) and their states (active, inactive, etc), and save your customized view for future use.
+When you initialize the simulation, this tool shows a 3D representation of the neural network. Using the mouse or keyboard you will be able to change camera position, hide or show a given elements (cells, synapses, etc) and their states (active, inactive, etc), and save your customized view for future use.
 
 ## Node Information
 
