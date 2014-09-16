@@ -75,4 +75,4 @@ On the other hand, the node information panel provides detailed information for 
  
 Now pick some column where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means “selected”) and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
 
-Next topic: <a href="Projects">Projects</a>
+### Prev: [Overview](Overview) Next: [Projects](Projects)
