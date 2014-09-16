@@ -19,11 +19,11 @@ Its dependencies include:
  * PyQt4
  * PyQtGraph
 
-_Note_: Except Python, PIP and NuPIC, all dependencies above already are automatically installed by PIP package. However some errors might happen due to package conflicts specific of each system environment. In this case, you will have install manually these packages using a package manager like `apt`, `yum`, `brew`, etc.
+_Note_: Except Python, PIP and NuPIC, all dependencies above are already automatically installed by PIP package. However some errors might happen due to package conflicts specific to each system environment. In this case, you will have to install these packages manually  using a package manager like `apt`, `yum`, `brew`, etc.
 
 ## User instructions
 
-If you want only use it, simply do this:
+If you only want to use it, simply do this:
 
     pip install nustudio
 
@@ -33,11 +33,11 @@ Once it is installed, you can execute the app using:
 
     nustudio
 
-and then click on `Open Project` button to open any example to getting started with NuPIC.
+and then click on the `Open Project` button to open any example of getting started with NuPIC.
 
 ## Developer instructions
 
-If you want develop, debug, or simply test NuPIC Studio, clone it and follow the instructions:
+If you want to develop, debug, or simply test NuPIC Studio, clone it and follow the instructions:
 
 ### Using command line
 
@@ -49,11 +49,11 @@ If you want develop, debug, or simply test NuPIC Studio, clone it and follow the
 
 ### Using an IDE
 
-The following instructions will work in the most Python IDEs:
+The following instructions will work in most Python IDEs:
 
  * Open your IDE.
  * Open a project specifying the `$NUPIC_STUDIO` repository folder as location.
- * Click with mouse right button on `setup.py` file listed on project files and select `Run` command on pop-up menu. This will call the build process. Check `output` panel to see the result.
- * If the build was successful, just click on `program.py` and voilà!
+ * Click with the right mouse button on the `setup.py` file listed under project files and select the `Run` command on the pop-up menu. This will call the build process. Check the `output` panel to see the result.
+ * If the build was successful, just click on `program.py` and voilà !
 
-If you don't have a favourite Python IDE, this article can help you to choose one: http://pedrokroger.net/choosing-best-python-ide/
+If you don't have a favorite Python IDE, this article can help you to choose one: http://pedrokroger.net/choosing-best-python-ide/
