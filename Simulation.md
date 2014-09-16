@@ -1,8 +1,8 @@
-This chapter will provide a brief explanation on the use of the main features of NuStudio. This will familiarize you with how to open a project and check its details interactively.
+This chapter will provide a brief explanation on use of the main features of NuStudio. This will familiarize you with how to open a project and check its details interactively.
 
 ## Open an example
 
-In the last chapter, you had an overview of the main features of NuPIC. However, in order for you to have a better idea of how these tools will help you, nothing is better than you trying an example for yourself. 
+In the last chapter, you had an overview of the main features of NuPIC. However, in order for you to have a better idea of how these tools will help you, nothing is better than trying an example for yourself. 
 
 Before this, you should first run NuStudio by typing this in your shell:
 
@@ -12,36 +12,36 @@ You will see a splash screen introducing NuStudio and then a small window with 3
 
 ![Start Form](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/start_form.png)
 
-Click on the **Open Project** button and choose the “Squares” project in the file list. 
+Click on the **Open Project** button and choose the "Squares" project in the file list. 
 
-The first thing to notice is the architecture of this example; which is composed of a main region called “Top Region” and 2 lower sensors connected to it: “Left Sensor” and “Right Sensor”. 
+The first thing to notice is the architecture of this example; which is composed of a main region called "Top Region" and 2 lower sensors connected to it: "Left Sensor" and "Right Sensor". 
 
-Just click on “Top Region” with right mouse-button and then on the **Properties** menu. In the window that opens, you’ll be able to see and even change the parameters of this region. These parameters include the architecture of this region as well as its spatial and temporal properties.
+Just click on "Top Region" with right mouse-button and then on the **Properties** menu. In the window that opens, you will be able to see and even change the parameters of this region. These parameters include the architecture of this region as well as its spatial and temporal properties.
 
-You may also do the same with any sensor. The parameters of the sensor include the size of the output (i.e. the array returned by this sensor), the source of the data (i.e. if the sensor will get data from a file or database field) and the format of the data (i.e. if it’s an array already converted or raw data to be converted to an encoder). In this example, the data is already converted. However if you want the sensor to handle natural values like numbers or strings, you can select **Raw** option button on **Input Type** frame and specify an encoder for your data.
+You may also do the same with any sensor. The parameters of the sensor include the size of the output (i.e. the array returned by this sensor), the source of the data (i.e. if the sensor will get data from a file or database field) and the format of the data (i.e. if it is an array already converted or raw data to be converted by an encoder). In this example, the data is already converted. However if you want the sensor to handle natural values like numbers or strings, you can select **Raw** option button on **Input Type** frame and specify an encoder for your data.
 
 ## Start!
 
-Start the simulation of this example by clicking on the **Initialize** button which is the first button in the tool bar. The first thing that you’ll see is the representation in 3D of the neural network. All elements (cells, sensor bits, etc) are currently in _gray_ simply because the network still didn’t interact long enough to update its state. So click on **Step** button also located on the tool bar to update the network. Do this until you see some objects in _yellow_ and _green_. 
+Start the simulation of this example by clicking on the **Initialize** button which is the first button in the tool bar. The first thing that you will see is the representation in 3D of the neural network. All elements (cells, sensor bits, etc) are currently in _gray_ simply because the network still has not interacted long enough to update its state. So click on **Step** button, also located on the tool bar to update the network. Do this until you see some objects in _yellow_ and _green_. 
 
-You should be thinking: “What is the meaning of these spheres, losangles and lines in different colors?”
+You should be thinking: "What is the meaning of these spheres, lozenges and lines in different colors?"
 
 Well, first you have to understand the meaning of each geometric element. The figure below gives a brief description of all the elements:
 
 ![Elements](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/elements.png)
 
-Now, let’s understand these colors. 
+Now, let's understand these colors. 
 
-In NuStudio, the color scheme follows a logical sequence in order to help you to understand what’s going on without the need to constantly consult a legend. Bellow you’ll find the meaning of each color:
-* _Gray_: elements in this color usually are inactive or simply don’t need a contrast with other elements.
+In NuStudio, the color scheme follows a logical sequence in order to help you to understand what is going on without the need to constantly consult a legend. Bellow you will find the meaning of each color:
+* _Gray_: elements in this color usually are inactive or simply do not need a contrast with other elements.
 * _Yellow_:  this showy color is used for represent elements that are active (in case of cells, segments, and sensor bits) or connected (in case of synapses).
-* _Green_: In physics, _green_ is the natural transition to _yellow_. In our case, it is used for represent those elements that are predicted but that could become active in next time (_T+1_).
+* _Green_: In physics, _green_ is the natural transition to _yellow_. In our case, it is used to represent those elements that are predicted but that could become active in next time (_T+1_).
 
-Now it is easier to look at the figures bellow and understand them:
+Now it is easier to look at the figures below and understand them:
 
 ![Simulation](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/simulator_tool.png)
 
-The elements in _yellow_ are all those currently active due the current input, i.e. one square composed by 4 bits and its mirror representation. As the network learned that the next input is the representation of the same squares but close to each other, it put all elements that represent the future representation in _green_, i.e. as predicted elements.
+The elements in _yellow_ are all those currently active due the current input, i.e. one square composed of 4 bits and its mirror representation. As the network learns that the next input is the representation of the same squares, but close to each other, it puts all elements that represent the future representation in _green_, i.e. as predicted elements.
 
 So if you want know if an element that is currently active was indeed predicted, just slide back the step bar one time (i.e. _T-1_) and check if the same element that was _yellow_ is now _green_.
 
@@ -50,29 +50,29 @@ So if you want know if an element that is currently active was indeed predicted,
 To change the camera position, use these commands:
 
 * _Left Mouse-Button_: when you press this button you are able to rotate the camera to any angle that you want.
-* Mouse-Wheel: roll this button for zoom in or zoom out.
-* _Control Key + Left Mouse-Button_: use this for pan the scene.
-* _Right Mouse-Button_: this will open a context menu with very useful options.
+* Mouse-Wheel: roll this button to zoom in or zoom out.
+* _Control Key + Left Mouse-Button_: use this to pan the scene.
+* _Right Mouse-Button_: this will open a context menu with useful options.
 
 To revert the camera back to its original position, just open the context menu with the right mouse-button, and click on **Camera > Default** menu.
 
 ## Customized Views
 
-In order to help you focus on what really matters in a given moment, NuStudio provides pre-defined and customized views that hide or show elements that obey certain conditions. For example, if you wish to only see inputs which are currently active and predicted, just open the context menu and click on **View > Sensor Bits** menu. If you wish to see only the distal segments and synapses, learning cells, and any other elements related to temporal activation just click on **View > Temporal Activation** menu. 
+In order to help you focus on what really matters at a given moment, NuStudio provides pre-defined and customized views that hide or show elements which satisfy certain conditions. For example, if you wish to only see inputs which are currently active and predicted, open the context menu and click on **View > Sensor Bits**. If you wish to see only the distal segments and synapses, learning cells, and any other elements related to temporal activation just click on **View > Temporal Activation**. 
 
 You can create your own views for future use. To do this, open the context menu, show or hide any kind of element using the **Show** menu and then click on **View > Save this view** menu and give a name for it. Once saved, it will appear in the views list together with the other pre-defined views.
 
 ## Statistics and Other Information
 
-As a neural network is simulated, NuStudio calculates very useful statistics which help you to analyze if the current parameter tuning is providing good performance and accuracy or not. 
+As a neural network is simulated, NuStudio calculates very useful statistics which help you to analyze whether the current parameter tuning is providing good performance and accuracy or not. 
 
-The output panel, for example, provides a report indicating the time and accuracy calculated for each step and a summary of these statistics which is shown only in the end of the simulation. 
+The **Output** panel, for example, provides a report indicating the time and accuracy calculated for each step, and a summary of these statistics which is shown only at the end of the simulation. 
 
-On the other hand, the node information panel provides detailed information for each element. For example, select the “Top Region” and then click on **Node Information** tool. You’ll see statistics about this region and also a tab called **Columns**. When you click on this tab, you’ll see a list of all columns of this region. Each column has statistics fields such as **Activation Rate** and **Prediction Rate** like explained bellow:
+On the other hand, the **Node Information** panel provides detailed information for each element. For example, select the "Top Region" and then click on **Node Information** tool. You will see statistics about this region and also a tab called **Columns**. When you click on this tab, you will see a list of all columns of this region. Each column has statistics fields such as **Activation Rate** and **Prediction Rate** like explained bellow:
 
-* _Activation Rate (%)_: indicates how long this column has been active. This is very useful to check if the overall boosting is working or not, for example. It’s calculated by dividing the total number of times that this column was activated over the total number of time steps.
-* _Prediction Rate (%)_: indicates how accurate the predictions are which involve a particular column. This is very useful to check if the temporal parameters are well tuned or not, for example. It’s calculated by dividing the total number of times that this column was predicted over the total number of time that it was really active.
+* _Activation Rate (%)_: indicates how long this column has been active. This is very useful to check if the overall boosting is working or not, for example. It is calculated by dividing the total number of times that this column was activated over the total number of time steps.
+* _Prediction Rate (%)_: indicates how accurate the predictions are which involve a particular column. This is very useful to check if the temporal parameters are well tuned or not, for example. It is calculated by dividing the total number of times that this column was predicted over the total number of time that it was really active.
  
-Now pick some columns where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means “selected”) and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
+Now pick some columns where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means "selected") and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
 
 ### Prev: [Overview](Overview) Next: [Projects](Projects)
