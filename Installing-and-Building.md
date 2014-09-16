@@ -65,3 +65,5 @@ The following instructions will work in most Python IDEs:
  * If the build was successful, just click on `program.py` and voilà !
 
 If you don't have a favorite Python IDE, this article can help you to choose one: http://pedrokroger.net/choosing-best-python-ide/
+
+Next topic: <a href="Overview">Overview</a>
