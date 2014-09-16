@@ -65,3 +65,5 @@ while converted arrays also should  be separated by a break line but grouped res
 ```
 
 In case of the data source be a database table, every input should be in single register in the table that you specified. For converted data, you should use _string-type_ datafield.
+
+Go home: <a href="Home">Home</a>
