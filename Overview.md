@@ -42,3 +42,6 @@ This tool allows you to see the details of a region or sensor when you click on 
 ![Output](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/output_tool.png)
 
 This tool shows a report of the simulation as you interact through time. It can be useful for tuning your neural network and to test what parameters produce better results of performance and accuracy, for example.
+
+
+Next topic: <a href="Simulation">Simulation</a>
