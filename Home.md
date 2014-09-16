@@ -6,12 +6,12 @@ This is the official wiki for the *NuPIC Studio*, or **NuStudio**. For general i
 
 <table>
     <tr>
-         <h3><a href="Installing-and-Building">Installing and Building</a></h3>
-         <p>Find help downloading, building, and running NuStudio in different environments.</p>
-    </tr>
-    <tr>
          <h3><a href="Introduction">Introduction</a></h3>
          <p>A brief introduction to NuStudio.</p>
+    </tr>
+    <tr>
+         <h3><a href="Installing-and-Building">Installing and Building</a></h3>
+         <p>Find help downloading, building, and running NuStudio in different environments.</p>
     </tr>
     <tr>
          <h3><a href="Overview">Overview</a></h3>
