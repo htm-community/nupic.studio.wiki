@@ -1,5 +1,3 @@
-# NuPIC Studio Wiki
-
 This is the official wiki for the *NuPIC Studio*, or **NuStudio**. For general information about NuStudio, NuPIC, Numenta, and the Cortical Learning Algorithm, please go to <http://numenta.org>.
 
 ## Getting Started!
