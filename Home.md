@@ -4,13 +4,13 @@ This is the official wiki for the *NuPIC Studio*, or **NuStudio**. For general i
 
 ## Getting Started!
 
-### [Introduction](Introduction)
-
-A brief introduction to NuStudio.
-
 ### [Installing and Building](Installing-and-Building)
  
 Find help downloading, building, and running NuStudio in different environments.
+
+### [Introduction](Introduction)
+
+A brief introduction to NuStudio.
 
 ### [Overview](Overview)
 An overview of the main features of NuStudio which includes a brief explanation of how the features are organized in the main window.
