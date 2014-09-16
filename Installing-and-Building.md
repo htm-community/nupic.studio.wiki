@@ -41,8 +41,6 @@ Once it is installed, you can execute the app using:
 
     nustudio
 
-and then click on the `Open Project` button to open any example of getting started with NuPIC.
-
 ## Developer instructions
 
 If you want to develop, debug, or simply test NuPIC Studio, clone it and follow the instructions:
