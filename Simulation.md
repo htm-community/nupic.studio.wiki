@@ -74,3 +74,5 @@ On the other hand, the node information panel provides detailed information for 
 * _Prediction Rate (%)_: indicates how accurate are the predictions involving this column. This is very useful for check if the temporal parameters are well tuned or not, for example. It’s calculated by divide the total of times that this columns was predicted over total of time that it really become active.
  
 Now pick some column where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means “selected”) and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
+
+Next topic: <a href="Projects">Projects</a>
