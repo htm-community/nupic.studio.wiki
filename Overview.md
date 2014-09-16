@@ -1,5 +1,3 @@
-# Overview of NuStudio
-
 This chapter aims to provide an overview of the main features of NuStudio, including a brief explanation of how the features are organized in the main window.
 
 ## Main Window
