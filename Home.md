@@ -11,19 +11,19 @@ This is the official wiki for the *NuPIC Studio*, or **NuStudio**. For general i
     </tr>
     <tr>
          <h3><a href="Introduction">Introduction</a></h3>
-         <p>A brief introduction about NuStudio.</p>
+         <p>A brief introduction to NuStudio.</p>
     </tr>
     <tr>
          <h3><a href="Overview">Overview</a></h3>
-         <p>An overview of the main features of NuStudio which includes a brief explanation in how the features are organized in the main window.</p>
+         <p>An overview of the main features of NuStudio which includes a brief explanation of how the features are organized in the main window.</p>
     </tr>
     <tr>
          <h3><a href="Simulation">Simulation</a></h3>
-         <p>A tour on how use the main features of NuStudio. For this, you will be oriented on how open a project and check its details interactively.</p>
+         <p>A tour of how to use the main features of NuStudio. For this, you will be guided through the opening of a project and interactively checking its details.</p>
     </tr>
     <tr>
          <h3><a href="Projects">Projects</a></h3>
-         <p>Description of how a project is organized. For this, you will be oriented on how create a project and check its internal details.</p>
+         <p>Description of how a project is organized. For this, you will be guided through creation of a project and the examination of its internal details.</p>
     </tr>
 </table>
 
