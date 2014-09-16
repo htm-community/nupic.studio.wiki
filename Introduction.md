@@ -1,5 +1,3 @@
-#Introduction
-
 NuPIC Studio, or simply NuStudio, is an all-in-one toolkit allowing users to create an HTM neural network from scratch, train it, collect statistics, and share it with the members of the community. It is not just a visualization tool, but an HTM builder, debugger and laboratory for experiments. It's ideal for newbies with little intimate knowledge of NuPIC code, as well as experts that desire better productivity. 
 
 Among its features and advantages:
