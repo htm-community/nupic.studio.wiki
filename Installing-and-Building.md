@@ -1,5 +1,3 @@
-# Installing and Building NuStudio
-
 This chapter aims to help you with build and installation issues.
 
 ## Installation
