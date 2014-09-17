@@ -22,7 +22,7 @@ You may also do the same with any sensor. The parameters of the sensor include t
 
 ## Start!
 
-Start the simulation of this example by clicking on the **Initialize** button which is the first button in the tool bar. The first thing that you will see is the representation in 3D of the neural network. All elements (cells, sensor bits, etc) are currently in _gray_ simply because the network still has not interacted long enough to update its state. So click on **Step** button, also located on the tool bar to update the network. Do this until you see some objects in _yellow_ and _green_. 
+Start the simulation of this example by clicking on the **Initialize** button which is the first button in the tool bar. The first thing that you will see is the representation in 3D of the neural network. All elements (cells, sensor bits, etc) are currently in _gray_ simply because the network still has not interacted long enough to update its state. So click on **Step** button, also located on the tool bar to update the network. Do this until you see some objects in _green_ and _yellow_. 
 
 You should be thinking: "What is the meaning of these spheres, lozenges and lines in different colors?"
 
@@ -34,16 +34,16 @@ Now, let's understand these colors.
 
 In NuStudio, the color scheme follows a logical sequence in order to help you to understand what is going on without the need to constantly consult a legend. Bellow you will find the meaning of each color:
 * _Gray_: elements in this color usually are inactive or simply do not need a contrast with other elements.
-* _Yellow_:  this showy color is used for represent elements that are active (in case of cells, segments, and sensor bits) or connected (in case of synapses).
-* _Green_: In physics, _green_ is the natural transition to _yellow_. In our case, it is used to represent those elements that are predicted but that could become active in next time (_T+1_).
+* _Green_:  this color is used for represent elements that are active (in case of cells, segments, and sensor bits) or connected (in case of synapses).
+* _Yellow_: In physics, _yellow_ is the natural transition to _green_ or to _red_. In our case, it is used to represent those elements that are predicted but that could become active in next time (_T+1_).
 
 Now it is easier to look at the figures below and understand them:
 
 ![Simulation](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/simulator_tool.png)
 
-The elements in _yellow_ are all those currently active due the current input, i.e. one square composed of 4 bits and its mirror representation. As the network learns that the next input is the representation of the same squares, but close to each other, it puts all elements that represent the future representation in _green_, i.e. as predicted elements.
+The elements in _green_ are all those currently active due the current input, i.e. one square composed of 4 bits and its mirror representation. As the network learns that the next input is the representation of the same squares, but close to each other, it puts all elements that represent the future representation in _yellow_, i.e. as predicted elements.
 
-So if you want know if an element that is currently active was indeed predicted, just slide back the step bar one time (i.e. _T-1_) and check if the same element that was _yellow_ is now _green_.
+So if you want know if an element that is currently active was indeed predicted, just slide back the step bar one time (i.e. _T-1_) and check if the same element that was _green_ is now _yellow_.
 
 ## Camera
 
