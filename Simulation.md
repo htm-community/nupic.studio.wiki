@@ -36,7 +36,7 @@ In NuStudio, the color scheme follows a logical sequence in order to help you to
 * _Gray_: elements in this color usually are inactive or simply do not need a contrast with other elements.
 * _Green_:  this color is used for represent elements that are active (in case of cells, segments, and sensor bits) or connected (in case of synapses).
 * _Yellow_: In physics, _yellow_ is the natural transition to _green_ or to _red_. In our case, it is used to represent those elements that are predicted (_yellow_) but that could become active (_green_) in next time (_T+1_).
-* _Red_: this color is used for represent falsely predicted elements, i.e. those elements that were predicted but that are not currently active. So instead of a _yellow_ element become _green_, it become _red_. This is very useful to check if your network is well tuned or not, and to know when a network found an _anomaly_ (i.e. when an unexpected input arrived).
+* _Red_: this color is used to represent falsely predicted elements, i.e. those elements that were predicted but that are not currently active. So instead of a _yellow_ element becoming _green_, it becomes _red_. This is very useful to check whether your network is well tuned or not, and to know when a network has found an _anomaly_ (i.e. when an unexpected input arrived).
 
 Now it is easier to look at the figures below and understand them:
 
