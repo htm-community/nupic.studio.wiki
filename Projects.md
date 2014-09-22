@@ -25,12 +25,51 @@ The logic for understanding the role of a sensor is to remember that any input f
 * _Converted_: it is a fixed array of 0's and 1's ready to be fed into a region. The sensor receives this array and re-sends it without any handling.
 * _Raw_: is a natural value, i.e. a integer, scalar, or string value that needs to be converted into an array of 0's and 1's. This conversion is performed by an _encoder_.
 
-To configure the type of data just click either on the **Converted** or the **Raw** option. If you choose the **Raw** option, you _must_ specify the file containing your encoder. An encoder is a Python file that contains two functions:
+To configure the type of data just click either on the **Converted** or the **Raw** option. If you choose the **Raw** option, you _must_ specify its primitive type (boolean, integer, date/time, etc) to be handled and its encoder.
 
-* _encodeToArray(rawData)_: This function should basically receive a natural value and returns an array of 0's and 1's.
-* _decodeFromArray(arrayData)_: This function should basically receive an array and return the original natural value.
+To specify an encoder you should fill three essential fields:
+* _Module_: the python module which the encoder class is located. Ex: _nupic.encoders.random_distributed_scalar_
+* _Class_: the encoder class to be handled by NuStudio. Ex: _RandomDistributedScalarEncoder_
+* _Parameters_: the list of parameters to be passed to the class constructor. Ex:
 
-During the simulation, NuStudio will open the specified encoder file and import these 2 functions. First, it will pass the natural value that it received from the file or database that you specified (to _encodeToArray(rawData)_ function), and then feed the parent region with the array returned by this function. Then after the region computes this and other inputs, NuStudio will pass the output array (i.e. the prediction) returned by the region and pass it to _decodeFromArray(arrayData)_ function. In order to visualize the current and the predicted natural values just click on a sensor in the **Node Selector** tool to see its details. You will see something like this:
+```
+parameter    value
+==========   =====
+resolution   0.88
+seed         1
+```
+
+An encoder class should basically contains two functions:
+
+* _encode(self, rawData)_: This function should basically receive a natural value and return an array of 0's and 1's.
+* _decode(self, arrayData)_: This function should basically receive an array and return the original natural value.
+
+During the simulation, NuStudio will import the specified class for call these two functions. First, it will pass the natural value that it received from the file or database that you specified (to _encode(rawData)_ function), and then feed the parent region with the array returned by this function. Then after the region computes this and other inputs, NuStudio will pass the output array (i.e. the prediction) returned by the region and pass it to _decode(arrayData)_ function.
+
+If we try manually code all these actions we would have something like this:
+
+```
+# Import the encoder class
+from nupic.encoders.random_distributed_scalar imports RandomDistributedScalarEncoder
+
+# Create an instance of the encoder class
+randomDistributedScalarEncoder = RandomDistributedScalarEncoder(resolution=0.88, seed=1)
+
+    ...
+
+    # Read a natural value from file, convert it to array, and pass it as input to region
+    currentValue = file.readLine()
+    inputArray = randomDistributedScalarEncoder.encode(currentValue)
+    region.setInput(inputArray)
+
+    ...
+
+    # Get the output array (i.e. prediction) from region and convert it to its original natural value
+    outputArray = region.getOutput()
+    predictedValue = randomDistributedScalarEncoder.decode(outputArray)
+```
+
+To visualize the current and the predicted natural values during the simulation just click on a sensor in the **Node Selector** tool to see its details. You will see something like this:
 
 ![Encoded and Decoded Values](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/encoded_values.png)
 
