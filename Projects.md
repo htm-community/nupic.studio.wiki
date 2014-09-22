@@ -57,14 +57,16 @@ randomDistributedScalarEncoder = RandomDistributedScalarEncoder(resolution=0.88,
 
     ...
 
-    # Read a natural value from file, convert it to array, and pass it as input to region
+    # Read a natural value from file, convert it to array,
+    # and pass it as input to region
     currentValue = file.readLine()
     inputArray = randomDistributedScalarEncoder.encode(currentValue)
     region.setInput(inputArray)
 
     ...
 
-    # Get the output array (i.e. prediction) from region and convert it to its original natural value
+    # Get the output array (i.e. prediction) from region 
+    # and convert it to its original natural value
     outputArray = region.getOutput()
     predictedValue = randomDistributedScalarEncoder.decode(outputArray)
 ```
