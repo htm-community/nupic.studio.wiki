@@ -28,21 +28,28 @@ The logic for understanding the role of a sensor is to remember that any input f
 To configure the type of data just click either on the **Converted** or the **Raw** option. If you choose the **Raw** option, you _must_ specify its primitive type (boolean, integer, date/time, etc) to be handled and its encoder.
 
 To specify an encoder you should fill three essential fields:
-* _Module_: the python module which the encoder class is located. Ex: _nupic.encoders.random_distributed_scalar_
-* _Class_: the encoder class to be handled by NuStudio. Ex: _RandomDistributedScalarEncoder_
+* _Module_: the python module which the encoder class is located. Ex: _nupic.encoders.scalar_
+* _Class_: the encoder class to be handled by NuStudio. Ex: _ScalarEncoder_
 * _Parameters_: the list of parameters to be passed to the class constructor. Ex:
 
 ```
 parameter    value
 ==========   =====
-resolution   0.88
-seed         1
+w            3
+minval       0
+maxval       99
+n            60
+forced       True
 ```
 
-An encoder class should basically contains two functions:
+Note that there are 2 ways to handle predictions using encoders:
+* _Reconstruction_: the encoder receives the array of predicted columns and returns the original value represented by such array.
+* _Classification_: the encoder return predictions based on bit history of the current input.
+
+An encoder class should basically contains the following functions:
 
 * _encode(self, rawData)_: This function should basically receive a natural value and return an array of 0's and 1's.
-* _decode(self, arrayData)_: This function should basically receive an array and return the original natural value.
+* _decode(self, arrayData)_: This function should basically receive an array and return the original natural value. **Not required by Classification method.**
 
 During the simulation, NuStudio will import the specified class for call these two functions. First, it will pass the natural value that it received from the file or database that you specified (to _encode(rawData)_ function), and then feed the parent region with the array returned by this function. Then after the region computes this and other inputs, NuStudio will pass the output array (i.e. the prediction) returned by the region and pass it to _decode(arrayData)_ function.
 
@@ -50,17 +57,17 @@ If we try manually code all these actions we would have something like this:
 
 ```
 # Import the encoder class
-from nupic.encoders.random_distributed_scalar imports RandomDistributedScalarEncoder
+from nupic.encoders.scalar imports ScalarEncoder
 
 # Create an instance of the encoder class
-randomDistributedScalarEncoder = RandomDistributedScalarEncoder(resolution=0.88, seed=1)
+scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
 
     ...
 
     # Read a natural value from file, convert it to array,
     # and pass it as input to region
     currentValue = file.readLine()
-    inputArray = randomDistributedScalarEncoder.encode(currentValue)
+    inputArray = scalarEncoder.encode(currentValue)
     region.setInput(inputArray)
 
     ...
@@ -68,7 +75,7 @@ randomDistributedScalarEncoder = RandomDistributedScalarEncoder(resolution=0.88,
     # Get the output array (i.e. prediction) from region 
     # and convert it to its original natural value
     outputArray = region.getOutput()
-    predictedValue = randomDistributedScalarEncoder.decode(outputArray)
+    predictedValue = scalarEncoder.decode(outputArray)
 ```
 
 To visualize the current and the predicted natural values during the simulation just click on a sensor in the **Node Selector** tool to see its details. You will see something like this:
