@@ -14,9 +14,9 @@ You will see a splash screen introducing NuStudio and then a small window with 3
 
 Click on the **Open Project** button and choose the "Squares" project in the file list. 
 
-The first thing to notice is the architecture of this example; which is composed of a main region called "Top Region" and 2 lower sensors connected to it: "Left Sensor" and "Right Sensor". 
+The first thing to notice is the architecture of this example; which is composed of a main region called "TopRegion" and 2 lower sensors connected to it: "LeftSensor" and "RightSensor". 
 
-Just click on "Top Region" with right mouse-button and then on the **Properties** menu. In the window that opens, you will be able to see and even change the parameters of this region. These parameters include the architecture of this region as well as its spatial and temporal properties.
+Just click on "TopRegion" with right mouse-button and then on the **Properties** menu. In the window that opens, you will be able to see and even change the parameters of this region. These parameters include the architecture of this region as well as its spatial and temporal properties.
 
 You may also do the same with any sensor. The parameters of the sensor include the size of the output (i.e. the array returned by this sensor), the source of the data (i.e. if the sensor will get data from a file or database field) and the format of the data (i.e. if it is an array already converted or raw data to be converted by an encoder). In this example, the data is already converted. However if you want the sensor to handle natural values like numbers or strings, you can select **Raw** option button on **Input Type** frame and specify an encoder for your data.
 
