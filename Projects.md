@@ -2,7 +2,7 @@ This chapter provides a brief description of how a project is organized. This wi
 
 ## Creating your first project!
 
-In order to create a new project just click on the **File > New Project** menu. NuStudio creates a minimal project, with only one region, which is naturally named "Top Region". If you try to simulate a neural network at this point, NuStudio will emit an error simply because your neural network has no child element (i.e. a region or sensor) to feed it. So we need to add a child element to the "Top Region".
+In order to create a new project just click on the **File > New Project** menu. NuPIC Studio creates a minimal project, with only one region, which is naturally named "Top Region". If you try to simulate a neural network at this point, NuPIC Studio will emit an error simply because your neural network has no child element (i.e. a region or sensor) to feed it. So we need to add a child element to the "Top Region".
 
 We will create a very simple network with only a single region and one sensor feeding it. Simply click on "Top Region" with the right mouse-button. In the context menu provided, just click on **Add new sensor here** menu.
 
@@ -12,7 +12,7 @@ So.. What is the next step? Well, we need to set the parameters for each one of 
 
 ## Setting a Region
 
-To configure the region just click on it with right mouse-button, then click on the **Properties** menu in the context menu that is provided. Now you can set the architecture and also spatial and temporal parameters of this region. Any detailed discussion of the parameters for a region would make this tutorial too big, thus we strongly advise you to check the "tool tip" for each text field; i.e. that yellow rectangle that is shown when you move the mouse over a control. Additionally you can peruse some examples provided with NuStudio and the [NuPIC wiki](https://github.com/numenta/nupic/wiki) to get a better idea of the best parameter values for your region.
+To configure the region just click on it with right mouse-button, then click on the **Properties** menu in the context menu that is provided. Now you can set the architecture and also spatial and temporal parameters of this region. Any detailed discussion of the parameters for a region would make this tutorial too big, thus we strongly advise you to check the "tool tip" for each text field; i.e. that yellow rectangle that is shown when you move the mouse over a control. Additionally you can peruse some examples provided with NuPIC Studio and the [NuPIC wiki](https://github.com/numenta/nupic/wiki) to get a better idea of the best parameter values for your region.
 
 ## Setting a Sensor
 
@@ -29,7 +29,7 @@ To configure the type of data just click either on the **Converted** or the **Ra
 
 To specify an encoder you should fill three essential fields:
 * _Module_: the python module which the encoder class is located. Ex: _nupic.encoders.scalar_
-* _Class_: the encoder class to be handled by NuStudio. Ex: _ScalarEncoder_
+* _Class_: the encoder class to be handled by NuPIC Studio. Ex: _ScalarEncoder_
 * _Parameters_: the list of parameters to be passed to the class constructor. Ex:
 
 ```
@@ -51,7 +51,7 @@ An encoder class should basically contains the following functions:
 * _encode(self, rawData)_: This function should basically receive a natural value and return an array of 0's and 1's.
 * _decode(self, arrayData)_: This function should basically receive an array and return the original natural value. **Not required by Classification method.**
 
-During the simulation, NuStudio will import the specified class for call these two functions. First, it will pass the natural value that it received from the file or database that you specified (to _encode(rawData)_ function), and then feed the parent region with the array returned by this function. Then after the region computes this and other inputs, NuStudio will pass the output array (i.e. the prediction) returned by the region and pass it to _decode(arrayData)_ function.
+During the simulation, NuPIC Studio will import the specified class for call these two functions. First, it will pass the natural value that it received from the file or database that you specified (to _encode(rawData)_ function), and then feed the parent region with the array returned by this function. Then after the region computes this and other inputs, NuPIC Studio will pass the output array (i.e. the prediction) returned by the region and pass it to _decode(arrayData)_ function.
 
 If we try manually code all these actions we would have something like this:
 
@@ -80,7 +80,7 @@ scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
 
 To visualize the current and the predicted natural values during the simulation just click on a sensor in the **Node Selector** tool to see its details. You will see something like this:
 
-![Encoded and Decoded Values](https://github.com/DavidRagazzi/nupic.studio/blob/master/doc/encoded_values.png)
+![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
 
 Before we finish, you should know how raw and converted data should be organized in a file or database table.
 
