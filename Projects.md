@@ -2,11 +2,11 @@ This chapter provides a brief description of how a project is organized. This wi
 
 ## Creating your first project!
 
-In order to create a new project just click on the **File > New Project** menu. NuPIC Studio creates a minimal project, with only one region, which is naturally named "Top Region". If you try to simulate a neural network at this point, NuPIC Studio will emit an error simply because your neural network has no child element (i.e. a region or sensor) to feed it. So we need to add a child element to the "Top Region".
+In order to create a new project just click on the **File > New Project** menu. NuPIC Studio creates a minimal project, with only one region, which is naturally named "Top". If you try to simulate a neural network at this point, NuPIC Studio will emit an error simply because your neural network has no child element (i.e. a region or sensor) to feed it. So we need to add a feeder to "Top".
 
-We will create a very simple network with only a single region and one sensor feeding it. Simply click on "Top" with the right mouse-button. In the context menu provided, just click on **Add new sensor here** menu and give a name (e.g. "Numbers").
+We will create a very simple network with only a single region and one sensor feeding it. Simply click on "Top" region with the right mouse-button. In the context menu provided, just click on **Add new sensor here** menu and give a name for it ("Numbers", for example).
 
-Now click on **Code** tab and note that the code was updated the recent change. You will see something like that:
+Once done, click on **Code** tab and note that the source code of the network was automatically updated with the recent change:
 
 ![Network Architecture](https://github.com/nupic-community/nupic.studio/blob/master/doc/architecture_code.png)
 
@@ -16,7 +16,7 @@ So.. What is the next step? Well, we need to set the parameters for each one of 
 
 ## Setting a Region
 
-To configure the region just click on it with right mouse-button, then click on the **Properties** menu in the context menu that is provided. Now you can set the architecture and also spatial and temporal parameters of this region. Any detailed discussion of the parameters for a region would make this tutorial too big, thus we strongly advise you to check the "tool tip" for each text field; i.e. that yellow rectangle that is shown when you move the mouse over a control. Additionally you can peruse some examples provided with NuPIC Studio and the [NuPIC wiki](https://github.com/numenta/nupic/wiki) to get a better idea of the best parameter values for your region.
+To configure the region just click on it with right mouse-button, then click on the **Properties** menu in the context menu that is provided. Now you can set the architecture and also spatial and temporal parameters of this region. Any detailed discussion of the parameters for a region would make this tutorial too big, thus we strongly advise you to check the "tool tip" for each text field; i.e. that yellow rectangle that is shown when you move the mouse over a control. Additionally you can peruse some examples provided with NuPIC Studio and the [NuPIC wiki](https://github.com/numenta/nupic/wiki) to get a better idea of the best parameter values for your region.
 
 ## Setting a Sensor
 
