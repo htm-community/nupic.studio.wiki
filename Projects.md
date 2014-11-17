@@ -22,14 +22,11 @@ To configure the region just click on it with right mouse-button, then click on 
 
 To configure the sensor follow the same steps that you did to set the region. First specify if the inputs will come from a single file or from a database. For our case, click on **File** option and on the **Browse File** button and then pick the file "counting.csv" located on NuPIC Studio `projects` folder.
 
-Setting a sensor is not difficult, but requires some previous knowledge of how the encoders are integrated into a sensor as well as how the inputs are organized in the datasource.
+Setting a sensor is not difficult, but requires some previous knowledge of how the inputs are organized in the datasource as well as how the encoders are integrated into a sensor to read these inputs and concatenate them as a single input.
 
-The logic for understanding the role of a sensor is to remember that any input fed into an HTM region should be a fixed array composed of 0's and 1's. This said, a sensor has several kinds of data that it can receive and re-send to a region:
+The logic for understanding the role of a sensor is to remember that any input fed into an HTM region should be a fixed array composed of 0's and 1's. So as the datasource of a sensor has several fields with different properties, the sensor has to use encoders to handle these different field values and concatenate their outputs as a single input.
 
-* _BinaryArray_: a fixed array of 0's and 1's ready to be fed into a region. The sensor receives this array and re-sends it without any handling. This operation is performed by an "encoder" called _PassThroughEncoder_ which despite the name is not a real encoder. 
-* _Boolean_, _Integer_, _Decimal_, _Date_, and _String_: natural values that need to be converted into an array of 0's and 1's. This conversion is performed by appropriate encoders.
-
-In a CSV file, fields containing the kinds of data above should be separated by colons and their parameters should be specified in the first three lines:
+In a CSV file, fields should be separated by colons and their parameters should be specified in the first three lines:
 
 ```
 Numbers,Description
@@ -50,20 +47,18 @@ T,T
 90,Ninety
 ```
 
-Note that there are 2 ways to handle predictions using encoders:
-* _Reconstruction_: the encoders receives the array of predicted columns and returns the original value represented by such array.
-* _Classification_: the encoders return predictions based on bit history of the current input.
+Note that there are 2 ways to handle predictions/inferences using encoders:
+* _Reconstruction_: the sensor receives the array of predicted columns and returns the predicted original values by passing the array portion corresponding for each field to their encoders and getting their decoded values.
+* _Classification_: the encoders return predictions based on bit history of the current field value.
 
-This said, let's add a single _encoding_ to the sensor. An _encoding_ is simply a component that aims to get the current value from a specific datasource field, encode it using an appropriate encoder, and pass the encoded value (i.e. the binary array) to a HTM region in order to it is able to return predictions for this or other datasource fields from same database. To add a new encoding just click on **Add** button. 
-
-Bear in mind that each encoding is composed by the datasource field details (name, data type, etc) and the encoding details (encoder, encoded data type, etc). 
+This said, let's add a single _encoding_ to the sensor. In an _encoding_ you should specify _where_ the sensor should to get a value (i.e. the datasource field) and _what_ will be used to handle this value and return a valid binary array (i.e. the encoder) to be concatenaded with other encodings outputs of the same sensor. To add a new encoding just click on **Add** button.
 
 First all, set the target datasource field by specifying its name and its datatype. For our case, set "Numbers" as name and "Decimal" as datatype.
 
 Now let's set an appropriate encoder for handle decimal values: the "Scalar" encoder, which is provided together with NuPIC.
 
-To specify this encoder you should fill these essential components:
-* _Module_: the python module which the encoder class is located: _nupic.encoders.scalar_
+To specify this encoder you should fill these essential information:
+* _Module_: the module which the encoder class is located: _nupic.encoders.scalar_
 * _Class_: the encoder class to be handled by NuPIC Studio: _ScalarEncoder_
 * _Parameters_: the list of parameters to be passed to the class constructor:
 
@@ -80,9 +75,9 @@ forced       True
 * _Field Name_: the field name which this encoder use to return its outpus: _Numbers_
 * _Field Datatype_: the field datatype of the field returned by the encoder: _Decimal_
 
-> Note: The last two components seem redundant but are not. Although "Scalar" encoder get a decimal value and pass it to a HTM region "as is", some encoders such like "Date" encoder get the properties of a field value and not its value itself. So the record information differs from information passed to the network. For example, you can use a "Date" encoder to read dates from a record and pass their properties like time of day, if is is holiday or not, etc, instead of the dates themselves. You can check an example of this on "HotGym" project provided with NuPIC Studio.
+> Note: The last two encoder elements seem redundant but are not. Although "Scalar" encoder get a decimal value and pass it to a HTM region "as is", some encoders such like "Date" encoder get the properties of a field value and not its value itself. So the record information differs from information passed to the network. For example, you can use a "Date" encoder to read dates from a record and pass their properties like time of day, if is is holiday or not, etc, instead of the dates themselves. You can check an example of this on "HotGym" project provided with NuPIC Studio.
 
-An encoder class should basically contains the following functions:
+You also can create your own encoders. An encoder class should basically contains the following functions:
 
 * _encode(self, rawData)_: This function should basically receive a natural value and return an array of 0's and 1's.
 * _decode(self, arrayData)_: This function should basically receive an array and return the original natural value. **Not required by Classification method.**
@@ -114,7 +109,7 @@ scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
     predictedValue = scalarEncoder.decode(outputArray)
 ```
 
-To visualize the current and the predicted natural values during the simulation just click on a sensor to see its details. You will see something like this:
+To visualize the current and the predicted natural values during the simulation just click on a sensor, click on **Encodings** tab, and select an encoding to see its details. You will see something like this:
 
 ![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
 
