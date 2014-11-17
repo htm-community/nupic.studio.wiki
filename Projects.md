@@ -51,7 +51,7 @@ Note that there are 2 ways to get predictions using encoders:
 * _Reconstruction_: the sensor receives the array of predicted columns and returns the predicted original values by passing the array portion corresponding for each field to their encoders and getting their decoded values.
 * _Classification_: the encoders return predictions based on bit history of the current field value.
 
-This said, let's add a single _encoding_ to the sensor. In an _encoding_ you should specify _where_ the sensor should to get a value (i.e. the datasource field) and _what_ will be used to handle this value and return a valid binary array (i.e. the encoder) to be concatenaded with other encodings outputs of the same sensor. To add a new encoding just click on **Add** button.
+This said, let's add a single _encoding_ to the sensor. In an _encoding_ you should specify _where_ the sensor should to get a value (i.e. the datasource field) and _what_ will be used to handle this value and return a valid binary array (i.e. the encoder) to be concatenated with other encodings outputs of the same sensor. To add a new encoding just click on **Add** button.
 
 First all, set the target datasource field by specifying its name and its datatype. For our case, set "Numbers" as name and "Decimal" as datatype.
 
