@@ -76,4 +76,10 @@ On the other hand, the **Node Information** panel provides detailed information 
  
 Now pick some columns where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means "selected") and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
 
+## Try other examples!
+
+How about try other examples provided with NuPIC Studio? Just open any example located on `projects` folder and enjoy!
+
+> _Note_: Depending your machine, some examples may present certain slowness during the iteration, if this happen just hide the 3D simulation panel and/or other panels to gain speed.
+
 ### Prev: [Overview](Overview) Next: [Projects](Projects)
