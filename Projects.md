@@ -4,7 +4,11 @@ This chapter provides a brief description of how a project is organized. This wi
 
 In order to create a new project just click on the **File > New Project** menu. NuPIC Studio creates a minimal project, with only one region, which is naturally named "Top Region". If you try to simulate a neural network at this point, NuPIC Studio will emit an error simply because your neural network has no child element (i.e. a region or sensor) to feed it. So we need to add a child element to the "Top Region".
 
-We will create a very simple network with only a single region and one sensor feeding it. Simply click on "Top Region" with the right mouse-button. In the context menu provided, just click on **Add new sensor here** menu.
+We will create a very simple network with only a single region and one sensor feeding it. Simply click on "Top" with the right mouse-button. In the context menu provided, just click on **Add new sensor here** menu and give a name (e.g. "Numbers").
+
+Now click on **Code** tab and note that the code was updated the recent change. You will see something like that:
+
+![Network Architecture](https://github.com/nupic-community/nupic.studio/blob/master/doc/architecture_code.png)
 
 Now save your new project. Click on **File > Save Project** menu and specify a name and location for it. You project will be saved to a file with a `.nuproj` extension.
 
