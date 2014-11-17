@@ -22,7 +22,7 @@ To configure the region just click on it with right mouse-button, then click on 
 
 To configure the sensor follow the same steps that you did to set the region. First specify if the inputs will come from a single file or from a database. For our case, click on **File** option and on the **Browse File** button and then pick the file "counting.csv" located on NuPIC Studio `projects` folder.
 
-Setting a sensor is not difficult, but requires some previous knowledge of how the inputs are organized in the datasource as well as how the encoders are integrated into a sensor to read these inputs and concatenate them as a single input.
+Setting a sensor is not difficult, but requires some previous knowledge of how the inputs are organized in the datasource as well as how the encoders are integrated into a sensor.
 
 The logic for understanding the role of a sensor is to remember that any input fed into an HTM region should be a fixed array composed of 0's and 1's. So as the datasource of a sensor has several fields with different properties, the sensor has to use encoders to handle these different field values and concatenate their outputs as a single input.
 
@@ -47,13 +47,15 @@ T,T
 90,Ninety
 ```
 
-Note that there are 2 ways to handle predictions/inferences using encoders:
+Note that there are 2 ways to get predictions using encoders:
 * _Reconstruction_: the sensor receives the array of predicted columns and returns the predicted original values by passing the array portion corresponding for each field to their encoders and getting their decoded values.
 * _Classification_: the encoders return predictions based on bit history of the current field value.
 
 This said, let's add a single _encoding_ to the sensor. In an _encoding_ you should specify _where_ the sensor should to get a value (i.e. the datasource field) and _what_ will be used to handle this value and return a valid binary array (i.e. the encoder) to be concatenaded with other encodings outputs of the same sensor. To add a new encoding just click on **Add** button.
 
 First all, set the target datasource field by specifying its name and its datatype. For our case, set "Numbers" as name and "Decimal" as datatype.
+
+Turn **Enable Inference** ON. If inference is OFF, its encoded value will be concatenated with other encodings outputs but you will not able to get predictions for this field.
 
 Now let's set an appropriate encoder for handle decimal values: the "Scalar" encoder, which is provided together with NuPIC.
 
@@ -72,10 +74,14 @@ n            60
 forced       True
 ```
 
-* _Field Name_: the field name which this encoder use to return its outpus: _Numbers_
+* _Field Name_: the field name which this encoder use to return its outputs: _Numbers_
 * _Field Datatype_: the field datatype of the field returned by the encoder: _Decimal_
 
-> Note: The last two encoder elements seem redundant but are not. Although "Scalar" encoder get a decimal value and pass it to a HTM region "as is", some encoders such like "Date" encoder get the properties of a field value and not its value itself. So the record information differs from information passed to the network. For example, you can use a "Date" encoder to read dates from a record and pass their properties like time of day, if is is holiday or not, etc, instead of the dates themselves. You can check an example of this on "HotGym" project provided with NuPIC Studio.
+> Note: The last two encoder elements seem redundant but are not. Although "Scalar" encoder get a decimal value and pass it to a HTM region "as is", some encoders such like "Date" encoder get the properties of a field value and not its value itself. So the record information differs from information passed to the network. For example, you can use a "Date" encoder to read dates from a record and pass their properties like time of day, if they are holiday or not, etc, instead of the dates themselves. You can check an example of this encoder on "HotGym" project provided with NuPIC Studio.
+
+Once all the fields are filled, just confirm all changes and save your project.
+
+## Creating an Encoder
 
 You also can create your own encoders. An encoder class should basically contains the following functions:
 
@@ -108,9 +114,5 @@ scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
     outputArray = region.getOutput()
     predictedValue = scalarEncoder.decode(outputArray)
 ```
-
-To visualize the current and the predicted natural values during the simulation just click on a sensor, click on **Encodings** tab, and select an encoding to see its details. You will see something like this:
-
-![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
 
 ### Prev: [Simulation](Simulation)
