@@ -78,7 +78,7 @@ scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
     predictedValue = scalarEncoder.decode(outputArray)
 ```
 
-To visualize the current and the predicted natural values during the simulation just click on a sensor in the **Node Selector** tool to see its details. You will see something like this:
+To visualize the current and the predicted natural values during the simulation just click on a sensor to see its details. You will see something like this:
 
 ![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
 
