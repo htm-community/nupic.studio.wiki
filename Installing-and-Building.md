@@ -2,7 +2,7 @@ This chapter aims to help you with build and installation issues.
 
 ## Installation
 
-NuStudio is currently supported for the following platforms:
+NuPIC Studio is currently supported for the following platforms:
 
  * Linux (32/64bit)
  * Mac OSX
