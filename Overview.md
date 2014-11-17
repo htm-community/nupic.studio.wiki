@@ -14,7 +14,7 @@ Let's look at some tools...
 
 ![Network Architecture](https://github.com/nupic-community/nupic.studio/blob/master/doc/architecture_design.png)
 
-This tool is the essence of NuPIC Studio. With it you will be able to model a hierarchy of regions as proposed by the HTM theory or simply select a node to see its details. A hierarchy is composed of regions and sensors: 
+This tool is the essence of NuPIC Studio. With it you will be able to model a hierarchy of regions as proposed by the HTM theory, check the source code corresponding to it, or simply select a node to see its details. A hierarchy is composed of regions and sensors: 
 
 * _Region_: represented by a **trapezium**. Every Region must have at least one lower region or a Sensor to feed it input.
 * _Sensor_: represented by a **rectangle**. Its only role is feeding a region with acceptable inputs, i.e. a fixed array composed of 0's and 1's. Sensors collect input data from a file or a database. This data may be converted values (i.e. the array of 0's and 1's ready to be fed) or raw values (i.e. natural values like numbers, string, etc, which must be converted to an array using an **Encoder**).
