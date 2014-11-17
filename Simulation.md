@@ -18,7 +18,7 @@ The first thing to notice is the architecture of this example; which is composed
 
 Just click on "Top" with right mouse-button and then on the **Properties** menu. In the window that opens, you will be able to see and even change the parameters of this region. These parameters include the architecture of this region as well as its spatial and temporal properties.
 
-You may also do the same with any sensor. The parameters of the sensor include the size of the output (i.e. the array returned by this sensor), the source of the data (i.e. if the sensor will get data from a file or database field) and the format of the data. In this example, the data is already converted, i.e. its data type is a binary array). However if you want the sensor to handle natural values like numbers or strings, you can select **Raw** option button on **Input Type** frame and specify an encoder for your data.
+You may also do the same with any sensor. The parameters of the sensor include the size of the output (i.e. the array returned by this sensor), the source of the data (i.e. if the sensor will get data from a file or database table), and the _encodings_ for one or more datasource fields. In this example, there is only one encoding which is responsible to handle records that already are converted, i.e. the field value already is a binary array acceptable by a HTM region. However you can handle natural values like numbers or strings specifying the appropriate encoder. Do not mind about encodings yet, the next chapter will address them in details.
 
 ## Start!
 
@@ -69,16 +69,16 @@ As a neural network is simulated, NuPIC Studio calculates very useful statistics
 
 The **Output** panel, for example, provides a report indicating the time and accuracy calculated for each step, and a summary of these statistics which is shown only at the end of the simulation. 
 
-On the other hand, the **Node Information** panel provides detailed information for each element. For example, select the "Top Region" and then click on **Node Information** panel. You will see statistics about this region and also a tab called **Columns**. When you click on this tab, you will see a list of all columns of this region. Each column has statistics fields such as **Activation Rate** and **Prediction Rate** like explained bellow:
+On the other hand, the **Node Information** panel provides detailed information for each element. For example, select the "Top" region and then click on **Node Information** panel. You will see statistics about this region and also a tab called **Columns**. When you click on this tab, you will see a list of all columns of this region. Each column has statistics fields such as **Activation Rate** and **Prediction Rate** like explained bellow:
 
 * _Activation Rate (%)_: indicates how long this column has been active. This is very useful to check if the overall boosting is working or not, for example. It is calculated by dividing the total number of times that this column was activated over the total number of time steps.
 * _Prediction Rate (%)_: indicates how accurate the predictions are which involve a particular column. This is very useful to check if the temporal parameters are well tuned or not, for example. It is calculated by dividing the total number of times that this column was predicted over the total number of time that it was really active.
  
 Now pick some columns where **IsActive** field is true. When you do this, the 3D representation of its proximal segment becomes _blue_ (which means "selected") and tabs with information about this column are shown. This will work recursively for cells, segments and synapses.
 
-## Try other examples!
+## Other Examples
 
-How about try other examples provided with NuPIC Studio? Just open any example located on `projects` folder and enjoy!
+Now you got started with NuPIC Studio, how about try other examples provided with it? Just open any example located on `projects` folder and enjoy!
 
 > _Note_: Depending your machine, some examples may present certain slowness during the iteration, if this happen just hide the 3D simulation panel and/or other panels to gain speed.
 
