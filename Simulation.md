@@ -80,7 +80,7 @@ Now pick some columns where **IsActive** field is true. When you do this, the 3D
 
 Now you got started with NuPIC Studio, how about try other examples provided with it? You might start with "Counting" example also located on `projects` folder to check how NuPIC handle predictions for numeric values.
 
-During the simulation of this example, click on "Numbers" sensor and click on **Encodings** tab to visualize the current and the predicted values for the sensor. You will see something like this:
+During the simulation of this example, you can click on "Numbers" sensor and on **Encodings** tab to visualize the current and the predicted values for the sensor. You will see something like this:
 
 ![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
 
