@@ -20,21 +20,52 @@ To configure the region just click on it with right mouse-button, then click on 
 
 ## Setting a Sensor
 
-To configure the sensor follow the same steps that you did to set the region. First specify if the inputs will come from a single file or from a database. If from a file, click on **File** option and on the **Browse File** button and then pick your file. If from a database, click on the **Database** option and specify the connection string, the database, and finally the database field of the table.
+To configure the sensor follow the same steps that you did to set the region. First specify if the inputs will come from a single file or from a database. For our case, click on **File** option and on the **Browse File** button and then pick the file "counting.csv" located on NuPIC Studio `projects` folder.
 
-Setting a sensor is not difficult, but requires some previous knowledge of how the inputs are organized as well as how the encoders are integrated into a sensor.
+Setting a sensor is not difficult, but requires some previous knowledge of how the encoders are integrated into a sensor as well as how the inputs are organized in the datasource.
 
-The logic for understanding the role of a sensor is to remember that any input fed into an HTM region should be a fixed array composed of 0's and 1's. This said, a sensor has two kinds of data that it can receive and re-send to a region:
+The logic for understanding the role of a sensor is to remember that any input fed into an HTM region should be a fixed array composed of 0's and 1's. This said, a sensor has several kinds of data that it can receive and re-send to a region:
 
-* _Converted_: it is a fixed array of 0's and 1's ready to be fed into a region. The sensor receives this array and re-sends it without any handling.
-* _Raw_: is a natural value, i.e. a integer, scalar, or string value that needs to be converted into an array of 0's and 1's. This conversion is performed by an _encoder_.
+* _BinaryArray_: a fixed array of 0's and 1's ready to be fed into a region. The sensor receives this array and re-sends it without any handling. This operation is performed by an "encoder" called _PassThroughEncoder_ which despite the name is not a real encoder. 
+* _Boolean_, _Integer_, _Decimal_, _Date_, and _String_: natural values that need to be converted into an array of 0's and 1's. This conversion is performed by appropriate encoders.
 
-To configure the type of data just click either on the **Converted** or the **Raw** option. If you choose the **Raw** option, you _must_ specify its primitive type (boolean, integer, date/time, etc) to be handled and its encoder.
+In a CSV file, fields containing the kinds of data above should be separated by colons and their parameters should be specified in the first three lines:
 
-To specify an encoder you should fill three essential fields:
-* _Module_: the python module which the encoder class is located. Ex: _nupic.encoders.scalar_
-* _Class_: the encoder class to be handled by NuPIC Studio. Ex: _ScalarEncoder_
-* _Parameters_: the list of parameters to be passed to the class constructor. Ex:
+```
+Numbers,Description
+float,string
+T,T
+0,Zero
+3,Three
+6,Six
+9,Nine
+10,Ten
+20,Twenty
+30,Thirty
+40,Forty
+50,Fifty
+60,Sixty
+70,Seventy
+80,Eighty
+90,Ninety
+```
+
+Note that there are 2 ways to handle predictions using encoders:
+* _Reconstruction_: the encoders receives the array of predicted columns and returns the original value represented by such array.
+* _Classification_: the encoders return predictions based on bit history of the current input.
+
+This said, let's add a single _encoding_ to the sensor. An _encoding_ is simply a component that aims to get the current value from a specific datasource field, encode it using an appropriate encoder, and pass the encoded value (i.e. the binary array) to a HTM region in order to it is able to return predictions for this or other datasource fields from same database. To add a new encoding just click on **Add** button. 
+
+Bear in mind that each encoding is composed by the datasource field details (name, data type, etc) and the encoding details (encoder, encoded data type, etc). 
+
+First all, set the target datasource field by specifying its name and its datatype. For our case, set "Numbers" as name and "Decimal" as datatype.
+
+Now let's set an appropriate encoder for handle decimal values: the "Scalar" encoder, which is provided together with NuPIC.
+
+To specify this encoder you should fill these essential components:
+* _Module_: the python module which the encoder class is located: _nupic.encoders.scalar_
+* _Class_: the encoder class to be handled by NuPIC Studio: _ScalarEncoder_
+* _Parameters_: the list of parameters to be passed to the class constructor:
 
 ```
 parameter    value
@@ -46,9 +77,10 @@ n            60
 forced       True
 ```
 
-Note that there are 2 ways to handle predictions using encoders:
-* _Reconstruction_: the encoder receives the array of predicted columns and returns the original value represented by such array.
-* _Classification_: the encoder return predictions based on bit history of the current input.
+* _Field Name_: the field name which this encoder use to return its outpus: _Numbers_
+* _Field Datatype_: the field datatype of the field returned by the encoder: _Decimal_
+
+> Note: The last two components seem redundant but are not. Although "Scalar" encoder get a decimal value and pass it to a HTM region "as is", some encoders such like "Date" encoder get the properties of a field value and not its value itself. So the record information differs from information passed to the network. For example, you can use a "Date" encoder to read dates from a record and pass their properties like time of day, if is is holiday or not, etc, instead of the dates themselves. You can check an example of this on "HotGym" project provided with NuPIC Studio.
 
 An encoder class should basically contains the following functions:
 
@@ -85,37 +117,5 @@ scalarEncoder = ScalarEncoder(w=3, minval=0, maxval=99, n=60, forced=True)
 To visualize the current and the predicted natural values during the simulation just click on a sensor to see its details. You will see something like this:
 
 ![Encoded and Decoded Values](https://github.com/nupic-community/nupic.studio/blob/master/doc/encodings.png)
-
-Before we finish, you should know how raw and converted data should be organized in a file or database table.
-
-In the case of a single file, natural values should be separated by a line break:
-
-```
-20
-23
-19
-17
-```
-
-while converted arrays also should  be separated by a line break but grouped by its height and width. So if we have a sensor with _width = 6_ and _height = 4_, the file content should be something like:
-
-```
-110000
-000000
-000000
-000000
-
-000000
-011000
-000000
-000000
-
-000000
-000000
-000110
-000000
-```
-
-In the case where the datasource is a database table, every input should be in a single column in the table that you specified. For converted data, you should use _string-type_ datafield.
 
 ### Prev: [Simulation](Simulation)
