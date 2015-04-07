@@ -11,16 +11,13 @@ Its dependencies include:
 
  * Python (2.7 or later) (with development headers)
  * PIP
- * Nupic
- * NumPy & SciPy
- * PyOpenGL & PyOpenGL-accelerate
- * PyQt4 & PyQtGraph
+ * NumPy
+ * NuPIC
+ * PyQt4
+ * PyOpenGL
+ * PyQtGraph
 
-_Note_: Except Python, PIP and NuPIC, all dependencies above are already automatically installed by PIP package. However some packages like SciPy and PyQt4 might present errors due to conflicts specific to each system environment. In this case, you will have to install these packages manually using a package manager like `apt`, `yum`, or `brew`:
-
-    apt-get install python-scipy
-    yum install scipy
-    brew install scipy
+_Note_: Except Python, PIP and NuPIC, all dependencies above are already automatically installed by PIP package. However some packages like PyQt4 might present errors due to conflicts specific to each system environment. In this case, you will have to install these packages manually using a package manager like `apt`, `yum`, or `brew`:
 
     apt-get install python-qt4 python-qt4-gl
     yum install PyQt4
@@ -30,13 +27,13 @@ _Note_: Except Python, PIP and NuPIC, all dependencies above are already automat
 
 If you only want to use it, simply do this:
 
-    pip install nustudio
+    pip install nupic_studio
 
 _Note_: If you get a "permission denied" error when using pip, you may add the --user flag to install to a location in your home directory, which should resolve any permissions issues. If you do this, you may need to add this location to your PATH and PYTHONPATH. Alternatively, run pip with 'sudo'.
 
 Once it is installed, you can execute the app using:
 
-    nustudio
+    nupic_studio
 
 ## Developer Instructions
 
