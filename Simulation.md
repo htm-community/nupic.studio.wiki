@@ -6,7 +6,7 @@ In the last chapter, you had an overview of the main features of NuPIC. However,
 
 Before this, you should first run NuPIC Studio by typing this in your shell:
 
-    nustudio
+    nupic_studio
 
 You will see a splash screen introducing NuPIC Studio and then a small window with 3 options: 
 
